@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The Fit Forge — Elite performance training for those who demand more. Premium gym facilities, world-class trainers, and science-backed programs across 50+ global locations." />
+  <meta name="theme-color" content="#080808" />
+  <title>The Fit Forge — Elite Performance Training</title>
+
+  <!-- Preconnect to speed up font loading -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+
+  <!-- Main stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="is-loading">
+
+  <!-- ══════════════════════════════════════════
+       CUSTOM CURSOR — Gold dot + follower ring
+  ══════════════════════════════════════════ -->
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" id="cursor-follower" aria-hidden="true"></div>
+
+  <!-- ══════════════════════════════════════════
+       PAGE LOADER — Branding splash screen
+  ══════════════════════════════════════════ -->
+  <div class="loader" id="loader" role="status" aria-label="Loading The Fit Forge">
+    <div class="loader-inner">
+      <div class="loader-logo">THE FIT FORGE</div>
+      <div class="loader-tagline">ELITE PERFORMANCE TRAINING</div>
+      <div class="loader-bar">
+        <div class="loader-progress" id="loader-progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       NAVIGATION — Scroll-aware frosted glass
+  ══════════════════════════════════════════════ -->
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-container">
+      <!-- Logo -->
+      <a href="#hero" class="nav-logo" aria-label="The Fit Forge — Home">
+        <svg class="nav-logo-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M4 14h6M18 14h6M10 8v12M18 8v12" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="nav-logo-text">THE FIT FORGE</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="nav-links" role="list">
+        <li><a href="#about"      class="nav-link">About</a></li>
+        <li><a href="#services"   class="nav-link">Programs</a></li>
+        <li><a href="#trainers"   class="nav-link">Trainers</a></li>
+        <li><a href="#pricing"    class="nav-link">Pricing</a></li>
+        <li><a href="#gallery"    class="nav-link">Gallery</a></li>
+        <li><a href="#contact"    class="nav-link">Contact</a></li>
+      </ul>
+
+      <a href="#pricing" class="btn btn-gold nav-cta">Start Today</a>
+
+      <!-- Hamburger (mobile) -->
+      <button class="nav-hamburger" id="nav-hamburger"
+              aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile drawer -->
+    <div class="nav-mobile" id="nav-mobile" aria-hidden="true">
+      <ul class="nav-mobile-links" role="list">
+        <li><a href="#about"    class="nav-mobile-link">About</a></li>
+        <li><a href="#services" class="nav-mobile-link">Programs</a></li>
+        <li><a href="#trainers" class="nav-mobile-link">Trainers</a></li>
+        <li><a href="#pricing"  class="nav-mobile-link">Pricing</a></li>
+        <li><a href="#gallery"  class="nav-mobile-link">Gallery</a></li>
+        <li><a href="#contact"  class="nav-mobile-link">Contact</a></li>
+        <li><a href="#pricing"  class="btn btn-gold btn-full mt-1">Start Today</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Global Three.js canvas (renders all scenes via scissor test) -->
+  <canvas id="global-webgl" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none;"></canvas>
+
+  <!-- ══════════════════════════════════════════
+       HERO — Full-screen 3D scene + headline
+  ══════════════════════════════════════════════ -->
+  <section class="hero" id="hero" aria-label="Hero — The Fit Forge">
+    <!-- Three.js placeholder -->
+    <div class="hero-canvas canvas-placeholder" id="hero-canvas" aria-hidden="true"></div>
+    <!-- Vignette / gradient overlay -->
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content">
+      <!-- Eyebrow text -->
+      <p class="hero-badge" id="hero-badge">
+        ESTABLISHED 2008 &nbsp;·&nbsp; 50+ LOCATIONS WORLDWIDE
+      </p>
+
+      <!-- Main headline — each word is a clip-reveal span -->
+      <h1 class="hero-headline" id="hero-headline" aria-label="Forge Your Legacy">
+        <span class="hero-line"><span class="hero-line-inner">FORGE</span></span>
+        <span class="hero-line hero-line--stroke"><span class="hero-line-inner">YOUR</span></span>
+        <span class="hero-line"><span class="hero-line-inner">LEGACY</span></span>
+      </h1>
+
+      <!-- Sub-copy -->
+      <p class="hero-sub" id="hero-sub">
+        Where discipline becomes identity. Elite-level performance training
+        for those who refuse to settle for ordinary.
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-gold btn-lg" data-magnetic>Start Your Journey</a>
+        <a href="#services" class="btn btn-outline btn-lg">Explore Programs</a>
+      </div>
+      </div>
+    </div>
+    <!-- Scroll down indicator -->
+    <div class="hero-scroll" id="hero-scroll" aria-label="Scroll to explore">
+      <span class="hero-scroll-text">SCROLL</span>
+      <div class="hero-scroll-line" aria-hidden="true">
+        <div class="hero-scroll-dot"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       MARQUEE TICKER — Gold band between sections
+  ══════════════════════════════════════════════ -->
+  <div class="marquee-section" aria-hidden="true">
+    <div class="marquee-track">
+      <!-- Content duplicated twice for seamless -50% translate loop -->
+      <div class="marquee-content">
+        <span>STRENGTH</span><span class="mdot">◆</span>
+        <span>ENDURANCE</span><span class="mdot">◆</span>
+        <span>PERFORMANCE</span><span class="mdot">◆</span>
+        <span>DISCIPLINE</span><span class="mdot">◆</span>
+        <span>EXCELLENCE</span><span class="mdot">◆</span>
+        <span>THE FIT FORGE</span><span class="mdot">◆</span>
+        <span>STRENGTH</span><span class="mdot">◆</span>
+        <span>ENDURANCE</span><span class="mdot">◆</span>
+        <span>PERFORMANCE</span><span class="mdot">◆</span>
+        <span>DISCIPLINE</span><span class="mdot">◆</span>
+        <span>EXCELLENCE</span><span class="mdot">◆</span>
+        <span>THE FIT FORGE</span><span class="mdot">◆</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════
+       ABOUT — Brand story + animated stats
+  ══════════════════════════════════════════════ -->
+  <section class="about" id="about" aria-label="About The Fit Forge">
+    <!-- Three.js decorative background placeholder -->
+    <div class="about-canvas canvas-placeholder" id="about-canvas" aria-hidden="true"></div>
+    <!-- Large ghost word in background -->
+    <div class="about-bg-text" aria-hidden="true">FORGE</div>
+
+    <div class="about-container">
+      <p class="about-label" data-reveal>OUR STORY</p>
+
+      <div class="about-headline-wrap" data-reveal>
+        <h2 class="about-headline">
+          Built on the belief that elite performance<br />
+          belongs to those who <em>earn it.</em>
+        </h2>
+      </div>
+
+      <div class="about-body">
+        <div class="about-text" data-reveal>
+          <p>Since 2008, The Fit Forge has redefined what a gym can be. We didn't set out to build a fitness chain — we set out to build a performance ecosystem for people who take their goals seriously.</p>
+          <p>Every location. Every trainer. Every piece of equipment. Every program. Engineered for one purpose: to help you achieve performance you never thought possible.</p>
+          <a href="#services" class="about-link">
+            Explore Our Programs
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="about-stats" data-reveal>
+          <div class="about-stat">
+            <div class="about-stat-num-wrap">
+              <span class="about-stat-num" data-target="50">0</span><span class="about-stat-suffix">+</span>
+            </div>
+            <span class="about-stat-label">Elite Locations</span>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num-wrap">
+              <span class="about-stat-num" data-target="200">0</span><span class="about-stat-suffix">+</span>
+            </div>
+            <span class="about-stat-label">Certified Trainers</span>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num-wrap">
+              <span class="about-stat-num" data-target="16">0</span><span class="about-stat-suffix">yr</span>
+            </div>
+            <span class="about-stat-label">Of Excellence</span>
+          </div>
+          <div class="about-stat">
+            <div class="about-stat-num-wrap">
+              <span class="about-stat-num" data-target="98">0</span><span class="about-stat-suffix">%</span>
+            </div>
+            <span class="about-stat-label">Member Retention</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       SERVICES — 6 program cards with 3D tilt
+  ══════════════════════════════════════════════ -->
+  <section class="services" id="services" aria-label="Programs and Services">
+    <div class="services-container">
+      <div class="section-header" data-reveal>
+        <span class="section-label">WHAT WE OFFER</span>
+        <h2 class="section-title">Programs Built for <span class="gold">Elite</span> Results</h2>
+        <p class="section-sub">Six performance-focused disciplines, each with dedicated coaches, state-of-the-art equipment, and science-backed programming.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- ── Card 1: Strength ── -->
+        <article class="service-card" data-reveal-card tabindex="0" aria-label="Strength and Conditioning program">
+          <div class="service-card-inner">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <rect x="2" y="15" width="5" height="7" rx="1.5" fill="currentColor" opacity=".35"/>
+                <rect x="30" y="15" width="5" height="7" rx="1.5" fill="currentColor" opacity=".35"/>
+                <rect x="7" y="12" width="4" height="13" rx="1.5" fill="currentColor" opacity=".65"/>
+                <rect x="26" y="12" width="4" height="13" rx="1.5" fill="currentColor" opacity=".65"/>
+                <rect x="11" y="17" width="15" height="3" rx="1.5" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="service-tag">01</span>
+            <h3 class="service-title">Strength &amp; Conditioning</h3>
+            <p class="service-desc">Progressive overload protocols and periodized programming used by professional athletes. Build functional strength that transfers to every aspect of life.</p>
+            <div class="service-footer">
+              <span class="service-duration">60 min sessions</span>
+              <a href="#pricing" class="service-cta" aria-label="Learn more about Strength and Conditioning">View Pricing  </a>
+            </div>
+          </div>
+          <div class="service-card-glow" aria-hidden="true"></div>
+        </article>
+
+        <!-- ── Card 2: HIIT ── -->
+        <article class="service-card" data-reveal-card tabindex="0" aria-label="HIIT Elite program">
+          <div class="service-card-inner">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <path d="M18 4L8 21h8l-2 11 14-19h-8l2-9z" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="service-tag">02</span>
+            <h3 class="service-title">HIIT Elite</h3>
+            <p class="service-desc">High-intensity interval training engineered for maximum caloric burn and cardiovascular adaptation. Intervals calibrated to your individual VO₂ max.</p>
+            <div class="service-footer">
+              <span class="service-duration">45 min sessions</span>
+              <a href="#pricing" class="service-cta" aria-label="Learn more about HIIT Elite">View Pricing  </a>
+            </div>
+          </div>
+          <div class="service-card-glow" aria-hidden="true"></div>
+        </article>
+
+        <!-- ── Card 3: Recovery ── -->
+        <article class="service-card" data-reveal-card tabindex="0" aria-label="Recovery and Mobility program">
+          <div class="service-card-inner">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="18" r="12" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M18 10v8l5 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="service-tag">03</span>
+            <h3 class="service-title">Recovery &amp; Mobility</h3>
+            <p class="service-desc">Elite athletes know that recovery is training. Our dedicated recovery suites feature compression therapy, contrast pools, and guided mobility protocols.</p>
+            <div class="service-footer">
+              <span class="service-duration">45–90 min</span>
+              <a href="#pricing" class="service-cta" aria-label="Learn more about Recovery and Mobility">View Pricing  </a>
+            </div>
+          </div>
+          <div class="service-card-glow" aria-hidden="true"></div>
+        </article>
+
+        <!-- ── Card 4: Aqua ── -->
+        <article class="service-card" data-reveal-card tabindex="0" aria-label="Aqua Performance program">
+          <div class="service-card-inner">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <path d="M4 22c5-8 9-8 14 0s9 8 14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M4 15c5-8 9-8 14 0s9 8 14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" opacity=".4"/>
+              </svg>
+            </div>
+            <span class="service-tag">04</span>
+            <h3 class="service-title">Aqua Performance</h3>
+            <p class="service-desc">Olympic-standard aquatic training in our heated 25m pools. From lap swimming to aqua-resistance training — water as the ultimate resistance tool.</p>
+            <div class="service-footer">
+              <span class="service-duration">60 min sessions</span>
+              <a href="#pricing" class="service-cta" aria-label="Learn more about Aqua Performance">View Pricing  </a>
+            </div>
+          </div>
+          <div class="service-card-glow" aria-hidden="true"></div>
+        </article>
+
+        <!-- ── Card 5: Personal Training ── -->
+        <article class="service-card" data-reveal-card tabindex="0" aria-label="Personal Training program">
+          <div class="service-card-inner">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <circle cx="18" cy="11" r="5" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M9 32c0-5 4-9 9-9s9 4 9 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <span class="service-tag">05</span>
+            <h3 class="service-title">Personal Training</h3>
+            <p class="service-desc">1-on-1 coaching with NSCA-certified trainers who build completely bespoke programs around your physiology, lifestyle, and performance targets.</p>
+            <div class="service-footer">
+              <span class="service-duration">60 min sessions</span>
+              <a href="#pricing" class="service-cta" aria-label="Learn more about Personal Training">View Pricing  </a>
+            </div>
+          </div>
+          <div class="service-card-glow" aria-hidden="true"></div>
+        </article>
+
+        <!-- ── Card 6: Nutrition ── -->
+        <article class="service-card" data-reveal-card tabindex="0" aria-label="Nutrition Science program">
+          <div class="service-card-inner">
+            <div class="service-icon" aria-hidden="true">
+              <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                <path d="M18 5C11 5 7 11 7 18c0 6 3.5 11 8.5 13.5L17 33h2l1.5-1.5C25.5 29 29 24 29 18c0-7-4-13-11-13z" stroke="currentColor" stroke-width="2" fill="none"/>
+                <path d="M13 21c1.5 2.5 2.5 3.5 5 3.5s3.5-1 5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="service-tag">06</span>
+            <h3 class="service-title">Nutrition Science</h3>
+            <p class="service-desc">Performance nutrition planning backed by registered dietitians. Macro periodization, supplement protocols, and metabolic testing for optimal body composition.</p>
+            <div class="service-footer">
+              <span class="service-duration">Ongoing support</span>
+              <a href="#pricing" class="service-cta" aria-label="Learn more about Nutrition Science">View Pricing  </a>
+            </div>
+          </div>
+          <div class="service-card-glow" aria-hidden="true"></div>
+        </article>
+      </div>
+    </div>  </section>
+
+  <!-- ══════════════════════════════════════════
+       GALLERY — Facility & Members
+  ══════════════════════════════════════════════ -->
+  <section class="gallery" id="gallery" aria-label="Facility Gallery">
+    <div class="gallery-container">
+      <div class="section-header" data-reveal>
+        <span class="section-label">INSIDE THE FORGE</span>
+        <h2 class="section-title">A Space Engineered For <span class="gold">Greatness</span></h2>
+        <p class="section-sub">Take a look inside our premium facilities and see our athletes pushing their limits.</p>
+      </div>
+
+      <!-- Masonry grid layout for images -->
+      <div class="gallery-grid" data-reveal>
+        <!-- Using local assets -->
+        <div class="gallery-item gallery-item--large">
+          <img src="./images/gallery/strength.png" alt="Athlete lifting heavy barbell" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMyMjIiLz48L3N2Zz4='"/>
+          <div class="gallery-overlay"><span>Strength</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="./images/gallery/facility.png" alt="Premium gym facility equipment" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMyMjIiLz48L3N2Zz4='"/>
+          <div class="gallery-overlay"><span>Facility</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="./images/gallery/coaching.png" alt="Personal trainer assisting client" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMyMjIiLz48L3N2Zz4='"/>
+          <div class="gallery-overlay"><span>Coaching</span></div>
+        </div>
+        <div class="gallery-item gallery-item--wide">
+          <img src="./images/gallery/cardio.png" alt="Row of modern treadmills in dark gym" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMyMjIiLz48L3N2Zz4='"/>
+          <div class="gallery-overlay"><span>Cardio Elite</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="./images/gallery/discipline.png" alt="Athlete resting with kettlebell" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMyMjIiLz48L3N2Zz4='"/>
+          <div class="gallery-overlay"><span>Discipline</span></div>
+        </div>
+        <div class="gallery-item">
+          <img src="./images/gallery/endurance.png" alt="Athlete using battle ropes" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMyMjIiLz48L3N2Zz4='"/>
+          <div class="gallery-overlay"><span>Endurance</span></div>
+        </div>
+        <div class="gallery-item gallery-item--wide">
+          <img src="./images/gallery/power.png" alt="Athlete performing a heavy squat" loading="lazy" onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiMyMjIiLz48L3N2Zz4='"/>
+          <div class="gallery-overlay"><span>Power</span></div>
+        </div>
+      </div>
+
+      <!-- Before/After Transformation Slider -->
+      <div class="transformation-slider-wrap" data-reveal>
+        <div class="section-header" style="margin-top: 6rem; margin-bottom: 3rem;">
+          <span class="section-label">THE FORGE EFFECT</span>
+          <h2 class="section-title">See the <span class="gold">Transformation</span></h2>
+        </div>
+        <div class="before-after-slider" id="ba-slider">
+          <div class="ba-image ba-after">
+            <img src="./assets/after.png" alt="After transformation" loading="lazy">
+            <span class="ba-label">AFTER</span>
+          </div>
+          <div class="ba-image ba-before" id="ba-before">
+            <img src="./assets/before.png" alt="Before transformation" loading="lazy">
+            <span class="ba-label">BEFORE</span>
+          </div>
+          <div class="ba-handle" id="ba-handle">
+            <div class="ba-handle-line"></div>
+            <div class="ba-handle-btn">↔</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       TRAINERS — 4 elite coach profiles
+  ══════════════════════════════════════════════ -->
+  <section class="trainers" id="trainers" aria-label="Our Elite Trainers">
+    <div class="trainers-container">
+      <div class="section-header" data-reveal>
+        <span class="section-label">THE COACHES</span>
+        <h2 class="section-title">Trained by the <span class="gold">Best</span></h2>
+        <p class="section-sub">Our trainers hold the highest credentials in the industry and have coached professional athletes, Olympians, and Fortune 500 executives.</p>
+      </div>
+
+      <div class="trainers-grid">
+        <!-- ── Trainer 1 ── -->
+        <article class="trainer-card" data-trainer-reveal tabindex="0">
+          <div class="trainer-photo">
+            <div class="trainer-photo-bg trainer-photo-bg--1" aria-hidden="true"></div>
+            <div class="trainer-initials" aria-hidden="true">MR</div>
+          </div>
+          <div class="trainer-info">
+            <div class="trainer-credentials">
+              <span class="trainer-badge">NSCA-CSCS</span>
+              <span class="trainer-badge">FMS Level 2</span>
+              <span class="trainer-badge">USAW-L2</span>
+            </div>
+            <h3 class="trainer-name">Marcus Rivera</h3>
+            <span class="trainer-role">Head of Strength &amp; Performance</span>
+            <p class="trainer-bio">Former collegiate powerlifter and 12-year veteran of elite sports conditioning. Marcus has prepared athletes for the NFL Combine, Olympic trials, and international competitions.</p>
+          </div>
+        </article>
+
+        <!-- ── Trainer 2 ── -->
+        <article class="trainer-card" data-trainer-reveal tabindex="0">
+          <div class="trainer-photo">
+            <div class="trainer-photo-bg trainer-photo-bg--2" aria-hidden="true"></div>
+            <div class="trainer-initials" aria-hidden="true">EV</div>
+          </div>
+          <div class="trainer-info">
+            <div class="trainer-credentials">
+              <span class="trainer-badge">NASM-CPT</span>
+              <span class="trainer-badge">Precision Nutrition L2</span>
+              <span class="trainer-badge">ACSM-EP</span>
+            </div>
+            <h3 class="trainer-name">Elena Vasquez</h3>
+            <span class="trainer-role">Performance Nutrition Lead</span>
+            <p class="trainer-bio">Registered dietitian and exercise physiologist who spent six years working with Tour de France competitors. Elena brings metabolic precision to every client transformation plan.</p>
+          </div>
+        </article>
+
+        <!-- ── Trainer 3 ── -->
+        <article class="trainer-card" data-trainer-reveal tabindex="0">
+          <div class="trainer-photo">
+            <div class="trainer-photo-bg trainer-photo-bg--3" aria-hidden="true"></div>
+            <div class="trainer-initials" aria-hidden="true">JT</div>
+          </div>
+          <div class="trainer-info">
+            <div class="trainer-credentials">
+              <span class="trainer-badge">NASM-PES</span>
+              <span class="trainer-badge">CrossFit L3</span>
+              <span class="trainer-badge">ISSA-MT</span>
+            </div>
+            <h3 class="trainer-name">James Thornton</h3>
+            <span class="trainer-role">HIIT &amp; Endurance Director</span>
+            <p class="trainer-bio">Two-time Ironman finisher and former British Army Physical Training Instructor. James designs interval protocols used across all 50 of our global locations.</p>
+          </div>
+        </article>
+
+        <!-- ── Trainer 4 ── -->
+        <article class="trainer-card" data-trainer-reveal tabindex="0">
+          <div class="trainer-photo">
+            <div class="trainer-photo-bg trainer-photo-bg--4" aria-hidden="true"></div>
+            <div class="trainer-initials" aria-hidden="true">PS</div>
+          </div>
+          <div class="trainer-info">
+            <div class="trainer-credentials">
+              <span class="trainer-badge">SFMA Certified</span>
+              <span class="trainer-badge">YogaWorks 500hr</span>
+              <span class="trainer-badge">ART Certified</span>
+            </div>
+            <h3 class="trainer-name">Priya Sharma</h3>
+            <span class="trainer-role">Mobility &amp; Recovery Specialist</span>
+            <p class="trainer-bio">Pioneer in movement science with an MSc in Sports Biomechanics. Priya's mobility protocols have been adopted by three Premier League clubs and an NBA franchise.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       PRICING — 3 membership tiers
+  ══════════════════════════════════════════════ -->
+  <section class="pricing" id="pricing" aria-label="Membership Pricing">
+    <div class="pricing-container">
+      <div class="section-header" data-reveal>
+        <span class="section-label">MEMBERSHIP</span>
+        <h2 class="section-title">Invest in Your <span class="gold">Performance</span></h2>
+        <p class="section-sub">All memberships include unlimited equipment access, group classes, and the member app. No lock-in contracts. Cancel anytime.</p>
+      </div>
+
+      <!-- Urgency Banner -->
+      <div class="pricing-urgency" id="urgency-banner" data-reveal>
+        <div class="urgency-icon">🔥</div>
+        <div class="urgency-text">
+          <strong>Limited Availability:</strong> Only <span id="spots-remaining" class="gold">7</span> new member spots remaining for this month. 
+          <span class="urgency-timer">Offer ends in: <span id="countdown-timer" class="gold" style="font-family: var(--f-mono);">00:00:00</span></span>
+        </div>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- ── Essential ── -->
+        <article class="pricing-card" data-pricing-reveal aria-label="Essential membership">
+          <div class="pricing-header-block">
+            <span class="pricing-tier">Essential</span>
+            <div class="pricing-amount">
+              <span class="pricing-currency">₹</span>
+              <span class="pricing-price">4,999</span>
+              <span class="pricing-period">/mo</span>
+            </div>
+            <p class="pricing-desc">The foundation. Everything you need to train with purpose and consistency.</p>
+          </div>
+          <ul class="pricing-features" role="list">
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Unlimited gym access</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Group classes (10+ weekly)</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Locker room &amp; towel service</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Fit Forge member app</li>
+            <li class="pricing-feature pricing-feature--dim"><span class="fx" aria-hidden="true">✕</span>Personal training sessions</li>
+            <li class="pricing-feature pricing-feature--dim"><span class="fx" aria-hidden="true">✕</span>Recovery suite access</li>
+            <li class="pricing-feature pricing-feature--dim"><span class="fx" aria-hidden="true">✕</span>Nutrition consultation</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-full" id="pricing-essential-cta">Get Started</a>
+        </article>
+
+        <!-- ── Elite (Featured) ── -->
+        <article class="pricing-card pricing-card--featured" data-pricing-reveal aria-label="Elite membership — recommended">
+          <div class="pricing-badge-pill">MOST POPULAR</div>
+          <div class="pricing-header-block">
+            <span class="pricing-tier">Elite</span>
+            <div class="pricing-amount">
+              <span class="pricing-currency">₹</span>
+              <span class="pricing-price">9,999</span>
+              <span class="pricing-period">/mo</span>
+            </div>
+            <p class="pricing-desc">The full Fit Forge experience. Designed for those who train like professionals.</p>
+          </div>
+          <ul class="pricing-features" role="list">
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Everything in Essential</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>4 personal training sessions/mo</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Full recovery suite access</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Monthly nutrition check-in</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Priority class booking</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Body composition analysis</li>
+            <li class="pricing-feature pricing-feature--dim"><span class="fx" aria-hidden="true">✕</span>Unlimited personal training</li>
+          </ul>
+          <a href="#contact" class="btn btn-gold btn-full" id="pricing-elite-cta">Join Elite</a>
+        </article>
+
+        <!-- ── Apex ── -->
+        <article class="pricing-card" data-pricing-reveal aria-label="Apex membership">
+          <div class="pricing-header-block">
+            <span class="pricing-tier">Apex</span>
+            <div class="pricing-amount">
+              <span class="pricing-currency">₹</span>
+              <span class="pricing-price">19,999</span>
+              <span class="pricing-period">/mo</span>
+            </div>
+            <p class="pricing-desc">Unlimited access to every service, program, and resource The Fit Forge offers.</p>
+          </div>
+          <ul class="pricing-features" role="list">
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Everything in Elite</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Unlimited personal training</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Dedicated performance coach</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Weekly nutrition planning</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Biometric tracking &amp; analytics</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Guest privileges (3/month)</li>
+            <li class="pricing-feature"><span class="fc" aria-hidden="true">✓</span>Global location access</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-full" id="pricing-apex-cta">Go Apex</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- ══════════════════════════════════════════
+       TESTIMONIALS — Member reviews carousel
+  ══════════════════════════════════════════════ -->
+  <section class="testimonials" id="testimonials" aria-label="Member Testimonials">
+    <div class="testimonials-container">
+      <div class="section-header" data-reveal>
+        <span class="section-label">RESULTS SPEAK</span>
+        <h2 class="section-title">Transformed by <span class="gold">The Forge</span></h2>
+      </div>
+
+      <div class="testimonials-carousel-wrap">
+        <!-- Cards: one shown at a time via JS fade -->
+        <div class="testimonials-carousel" id="testimonials-carousel">
+
+          <div class="testimonial-card" role="article" aria-label="Testimonial from David Chen">
+            <div class="testimonial-stars" aria-label="5 star rating">★★★★★</div>
+            <blockquote class="testimonial-quote">
+              "I've been a member at premium gyms across three continents. The Fit Forge is in a different category entirely. The coaching intelligence alone is worth ten times the membership fee."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">DC</div>
+              <div>
+                <span class="testimonial-name">David Chen</span>
+                <span class="testimonial-title">CEO, Venture Partner &nbsp;·&nbsp; Elite Member, 3 years</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card" role="article" aria-label="Testimonial from Sarah Kowalski">
+            <div class="testimonial-stars" aria-label="5 star rating">★★★★★</div>
+            <blockquote class="testimonial-quote">
+              "I dropped 38 lbs in 16 weeks while hitting personal records in the squat and deadlift. Elena's nutrition protocols combined with Marcus's programming is the most effective system I've ever experienced."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">SK</div>
+              <div>
+                <span class="testimonial-name">Sarah Kowalski</span>
+                <span class="testimonial-title">Attorney &nbsp;·&nbsp; Apex Member, 2 years</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card" role="article" aria-label="Testimonial from Jordan Williams">
+            <div class="testimonial-stars" aria-label="4 star rating">★★★★☆</div>
+            <blockquote class="testimonial-quote">
+              "As a former D1 athlete, I was skeptical that any civilian gym could meet my standards. The Fit Forge proved me completely wrong. The equipment, the coaching, the programming — it's all elite."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">JW</div>
+              <div>
+                <span class="testimonial-name">Jordan Williams</span>
+                <span class="testimonial-title">Former D1 Athlete &nbsp;·&nbsp; Elite Member, 4 years</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card" role="article" aria-label="Testimonial from Robert Marchand">
+            <div class="testimonial-stars" aria-label="4 star rating">★★★★☆</div>
+            <blockquote class="testimonial-quote">
+              "Priya's recovery protocols gave me back mobility I thought I'd lost for good after a back injury. I'm now training at full intensity at 52 years old. Extraordinary work."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">RM</div>
+              <div>
+                <span class="testimonial-name">Robert Marchand</span>
+                <span class="testimonial-title">Architect &nbsp;·&nbsp; Elite Member, 18 months</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card" role="article" aria-label="Testimonial from Aisha Nkosi">
+            <div class="testimonial-stars" aria-label="5 star rating">★★★★★</div>
+            <blockquote class="testimonial-quote">
+              "I've tried every fitness platform, app, and gym concept. Nothing comes close to The Fit Forge for accountability, environment, and pure results. This is what performance training should feel like."
+            </blockquote>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar" aria-hidden="true">AN</div>
+              <div>
+                <span class="testimonial-name">Aisha Nkosi</span>
+                <span class="testimonial-title">Marketing Director &nbsp;·&nbsp; Apex Member, 2.5 years</span>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- end carousel -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       CONTACT — CTA + free day pass form
+  ══════════════════════════════════════════════ -->
+  <section class="contact" id="contact" aria-label="Sign up for a free day pass">
+    <!-- Three.js animated wave placeholder -->
+    <div class="contact-canvas canvas-placeholder" id="contact-canvas" aria-hidden="true"></div>
+    <div class="contact-overlay" aria-hidden="true"></div>
+
+    <div class="contact-container">
+      <div class="contact-content" data-reveal>
+        <span class="section-label">BEGIN TODAY</span>
+        <h2 class="contact-headline">Your First Day is <span class="gold">Free.</span></h2>
+        <p class="contact-sub">
+          Experience the full Fit Forge offering — unrestricted — for 24 hours.
+          No credit card. No commitment. Just results.
+        </p>
+
+        <form class="contact-form" id="contact-form" novalidate aria-label="Free day pass signup">
+          <div class="contact-inputs">
+            <div class="contact-input-wrap">
+              <input
+                type="text"
+                id="form-name"
+                name="name"
+                class="contact-input"
+                placeholder="Your full name"
+                autocomplete="name"
+                required
+                aria-required="true"
+              />
+            </div>
+            <div class="contact-input-wrap">
+              <input
+                type="email"
+                id="form-email"
+                name="email"
+                class="contact-input"
+                placeholder="Your email address"
+                autocomplete="email"
+                required
+                aria-required="true"
+              />
+            </div>
+          </div>
+          <button
+            type="submit"
+            class="btn btn-gold btn-xl"
+            id="contact-submit"
+            data-magnetic
+            aria-label="Claim your free day pass"
+          >
+            <span class="btn-label">Claim Your Free Day Pass</span>
+            <div class="btn-shine" aria-hidden="true"></div>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+
+        <p class="contact-note">
+          By submitting, you agree to our
+          <a href="#" class="contact-link">Privacy Policy</a>.
+          We'll never share your information.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════════════ -->
+  <footer class="footer" id="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <!-- Brand column -->
+        <div class="footer-brand">
+          <span class="footer-logo">THE FIT FORGE</span>
+          <p class="footer-tagline">Where ordinary ends and elite begins.</p>
+          <div class="footer-socials" aria-label="Social media links">
+            <a href="javascript:void(0)" class="footer-social" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M12 16a4 4 0 100-8 4 4 0 000 8z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M3 16V8a5 5 0 015-5h8a5 5 0 015 5v8a5 5 0 01-5 5H8a5 5 0 01-5-5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M17.5 6.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="javascript:void(0)" class="footer-social" aria-label="X / Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <path d="M4 4l16 16M4 20L20 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="javascript:void(0)" class="footer-social" aria-label="YouTube">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="5" width="20" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 9l5 3-5 3V9z" fill="currentColor"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Nav columns -->
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <div class="footer-nav-col">
+            <h4 class="footer-nav-title">Programs</h4>
+            <ul role="list">
+              <li><a href="#services" class="footer-nav-link">Strength &amp; Conditioning</a></li>
+              <li><a href="#services" class="footer-nav-link">HIIT Elite</a></li>
+              <li><a href="#services" class="footer-nav-link">Recovery &amp; Mobility</a></li>
+              <li><a href="#services" class="footer-nav-link">Personal Training</a></li>
+              <li><a href="#services" class="footer-nav-link">Nutrition Science</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4 class="footer-nav-title">Membership</h4>
+            <ul role="list">
+              <li><a href="#pricing" class="footer-nav-link">Essential Plan</a></li>
+              <li><a href="#pricing" class="footer-nav-link">Elite Plan</a></li>
+              <li><a href="#pricing" class="footer-nav-link">Apex Plan</a></li>
+              <li><a href="#pricing" class="footer-nav-link">Corporate Wellness</a></li>
+            </ul>
+          </div>
+          <div class="footer-nav-col">
+            <h4 class="footer-nav-title">Company</h4>
+            <ul role="list">
+              <li><a href="#about" class="footer-nav-link">About Us</a></li>
+              <li><a href="#trainers" class="footer-nav-link">Our Trainers</a></li>
+              <li><a href="#" class="footer-nav-link">Careers</a></li>
+              <li><a href="#contact" class="footer-nav-link">Contact</a></li>
+            </ul>
+          </div>
+          
+          <!-- Location Map Embed -->
+          <div class="footer-map" style="flex: 1; min-width: 250px;">
+            <h4 class="footer-nav-title">Headquarters</h4>
+            <div class="map-embed" style="margin-bottom: 0.5rem; overflow: hidden; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);">
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1683236359300!5m2!1sen!2s" width="100%" height="150" style="border:0; filter: invert(90%) hue-rotate(180deg) grayscale(80%) contrast(120%); pointer-events: none;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <p class="footer-address" style="color: var(--c-text-3); font-size: 0.85rem; line-height: 1.4;">
+              100 Elite Performance Blvd.<br>
+              New York, NY 10001
+            </p>
+          </div>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copy">&copy; 2026 The Fit Forge. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="javascript:void(0)" class="footer-legal-link">Privacy Policy</a>
+          <a href="javascript:void(0)" class="footer-legal-link">Terms of Service</a>
+          <a href="javascript:void(0)" class="footer-legal-link">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating CTA -->
+  <a href="https://wa.me/1234567890" class="whatsapp-cta" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- ══════════════════════════════════════════
+       CDN SCRIPTS — Order is critical!
+  ══════════════════════════════════════════════ -->
+  <!-- 1. Three.js Core -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <!-- 2. Three.js Addons (HDRI & Post-processing) -->
+  <script src="https://unpkg.com/three@0.134.0/examples/js/environments/RoomEnvironment.js"></script>
+  <script src="https://unpkg.com/three@0.134.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://unpkg.com/three@0.134.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://unpkg.com/three@0.134.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://unpkg.com/three@0.134.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://unpkg.com/three@0.134.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://unpkg.com/three@0.134.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  
+  <!-- 3. GSAP & Lenis -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- WebGL Manager (Shared Renderer) -->
+  <script src="js/webglManager.js"></script>
+
+  <!-- Three.js scenes -->
+  <script src="js/heroScene.js"></script>
+  <script src="js/aboutScene.js"></script>
+  <script src="js/contactScene.js"></script>
+
+  <!-- Main app logic -->
+  <script src="js/app.js"></script>
+</body>
+</html>
