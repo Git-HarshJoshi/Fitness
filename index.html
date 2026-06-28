@@ -824,12 +824,14 @@
           <!-- Location Map Embed -->
           <div class="footer-map" style="flex: 1; min-width: 250px;">
             <h4 class="footer-nav-title">Headquarters</h4>
-            <div class="map-embed" style="margin-bottom: 0.5rem; overflow: hidden; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1);">
-              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193595.15830869428!2d-74.119763973046!3d40.69766374874431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1683236359300!5m2!1sen!2s" width="100%" height="150" style="border:0; filter: invert(90%) hue-rotate(180deg) grayscale(80%) contrast(120%); pointer-events: none;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-            </div>
+            <a href="https://maps.google.com/?q=Seattle%20Sky,%20Shantipura%20Cir,%20behind%20Metro%20Mall,%20Ahmedabad,%20Sarkhej-Okaf,%20Gujarat%20382210" target="_blank" rel="noopener noreferrer" aria-label="Open Seattle Sky, Ahmedabad on Google Maps" style="display: block; text-decoration: none;">
+              <div class="map-embed" style="margin-bottom: 0.5rem; overflow: hidden; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer;">
+                <iframe src="https://maps.google.com/maps?q=Seattle%20Sky,%20Shantipura%20Cir,%20behind%20Metro%20Mall,%20Ahmedabad,%20Sarkhej-Okaf,%20Gujarat%20382210&t=&z=15&ie=UTF8&iwloc=&output=embed" width="100%" height="150" style="border:0; filter: invert(90%) hue-rotate(180deg) grayscale(80%) contrast(120%); pointer-events: none;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              </div>
+            </a>
             <p class="footer-address" style="color: var(--c-text-3); font-size: 0.85rem; line-height: 1.4;">
-              100 Elite Performance Blvd.<br>
-              New York, NY 10001
+              Seattle Sky, Shantipura Cir,<br>
+              behind Metro Mall, Ahmedabad, Gujarat 382210
             </p>
           </div>
         </nav>
@@ -847,7 +849,7 @@
   </footer>
 
   <!-- WhatsApp Floating CTA -->
-  <a href="https://wa.me/1234567890" class="whatsapp-cta" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
+  <a href="https://wa.me/916351148815" class="whatsapp-cta" target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" fill="currentColor">
       <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
     </svg>
@@ -872,13 +874,8 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
 
-  <!-- WebGL Manager (Shared Renderer) -->
-  <script src="js/webglManager.js"></script>
-
-  <!-- Three.js scenes -->
-  <script src="js/heroScene.js"></script>
-  <script src="js/aboutScene.js"></script>
-  <script src="js/contactScene.js"></script>
+  <!-- WebGL Background Engine -->
+  <script src="js/webglBackground.js"></script>
 
   <!-- Main app logic -->
   <script src="js/app.js"></script>

@@ -712,12 +712,20 @@ document.addEventListener('DOMContentLoaded', function () {
 
       setTimeout(function() {
         // -- Success animation --
-        if (btnLabel) btnLabel.textContent = 'Day Pass Claimed! ✓';
+        if (btnLabel) btnLabel.textContent = 'Redirecting to WhatsApp... ✓';
         gsap.to(submitBtn, {
-          background: '#2A7A2A',
+          background: '#25D366',
           duration:   0.4,
           ease:      'power2.out',
         });
+
+        // Open WhatsApp link in a new tab with pre-filled message
+        const nameVal = nameEl.value.trim();
+        const emailVal = emailEl.value.trim();
+        const message = `Hello Fit Forge! I would like to claim my Free Day Pass.\n\nName: ${nameVal}\nEmail: ${emailVal}`;
+        const encodedText = encodeURIComponent(message);
+        const whatsappUrl = `https://wa.me/916351148815?text=${encodedText}`;
+        window.open(whatsappUrl, '_blank');
 
         // Reset after 3.5s
         setTimeout(function() {

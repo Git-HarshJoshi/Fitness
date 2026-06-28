@@ -390,6 +390,21 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
   z-index: 1;
   pointer-events: none;
 }
+@media (max-width: 768px) {
+  .hero-overlay {
+    background:
+      radial-gradient(circle at center, rgba(5,5,5,0.50) 0%, rgba(5,5,5,0.78) 55%, rgba(5,5,5,0.98) 100%),
+      linear-gradient(to bottom, rgba(5,5,5,0.50) 0%, transparent 25%, transparent 70%, rgba(5,5,5,0.98) 100%);
+  }
+  .hero-badge,
+  .hero-headline,
+  .hero-sub,
+  .hero-stat-num,
+  .hero-stat-label,
+  .hero-scroll-text {
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.98), 0 1px 3px rgba(0, 0, 0, 0.98);
+  }
+}
 .hero-content {
   position: relative;
   z-index: 2;
@@ -548,7 +563,7 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
   position: relative;
   padding: var(--sp-2xl) 0;
   overflow: hidden;
-  background: var(--c-bg);
+  background: transparent;
 }
 .about-canvas {
   position: absolute; inset: 0;
@@ -660,7 +675,7 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
 /* ── 12. SERVICES ───────────────────────────────────────────── */
 .services {
   padding: var(--sp-2xl) 0;
-  background: var(--c-surface-1);
+  background: transparent;
 }
 .services-container {
   max-width: 1400px;
@@ -858,7 +873,7 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
 /* ── 13. TRAINERS ───────────────────────────────────────────── */
 .trainers {
   padding: var(--sp-2xl) 0;
-  background: var(--c-bg);
+  background: transparent;
 }
 .trainers-container {
   max-width: 1400px;
@@ -1038,7 +1053,7 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
 /* ── 14. PRICING ────────────────────────────────────────────── */
 .pricing {
   padding: var(--sp-2xl) 0;
-  background: var(--c-surface-1);
+  background: transparent;
   position: relative;
   overflow: hidden;
 }
@@ -1167,7 +1182,7 @@ button { border: none; background: none; font-family: inherit; cursor: pointer; 
 /* ── 15. TESTIMONIALS ───────────────────────────────────────── */
 .testimonials {
   padding: var(--sp-2xl) 0;
-  background: var(--c-bg);
+  background: transparent;
 }
 .testimonials-container {
   max-width: 1000px;
@@ -1691,7 +1706,7 @@ section:not(.hero)::before {
 /* ── 19.5 GALLERY SECTION ────────────────────────────────────── */
 .gallery {
   padding: var(--sp-2xl) 0;
-  background: var(--c-bg);
+  background: transparent;
 }
 .gallery-container {
   max-width: 1400px;
